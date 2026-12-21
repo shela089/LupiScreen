@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screening Workspace — LupiScreen</title>
+  <link rel="icon" type="image/png" href="assets/mascot/mascot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body data-page="screening">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="index.html" title="Beranda LupiScreen">
+        <span class="brand-avatar"><img src="assets/mascot/mascot-icon.png" alt="Lupi Mascot" /></span>
+        <span class="brand-text">Lupi<strong>Screen</strong></span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="projects.html">
+          Proyek
+          <span class="nav-badge nav-badge-slate" id="nav-projects-badge">1</span>
+        </a>
+        <a class="nav-link active" href="screening.html">
+          Screening
+          <span class="nav-badge" id="nav-remaining-badge">0</span>
+        </a>
+        <a class="nav-link" href="import.html">Impor</a>
+        <a class="nav-link" href="analytics.html">Analitik</a>
+        <a class="nav-link" href="prisma.html">PRISMA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="btn-shortcuts" title="Pintasan Keyboard (?)">
+          <span class="btn-icon-svg" aria-hidden="true">⌨</span>
+          <span class="hide-sm">Shortcut</span>
+        </button>
+
+        <div class="dropdown" id="export-dropdown">
+          <button class="pill-btn pill-indigo" id="btn-export-toggle" title="Ekspor hasil screening">
+            <span>Ekspor</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="export-menu">
+            <div class="dropdown-label">Unduh Hasil Screening</div>
+            <button class="dropdown-item" data-export="csv"><strong>.CSV</strong><span>Spreadsheet UTF-8 (Excel/R/Python)</span></button>
+            <button class="dropdown-item" data-export="xlsx"><strong>.XLSX</strong><span>Microsoft Excel Native</span></button>
+            <button class="dropdown-item" data-export="ris"><strong>.RIS</strong><span>Zotero / Mendeley / EndNote</span></button>
+          </div>
+        </div>
+
+        <button class="circle-icon-btn" id="btn-theme-toggle" title="Ganti Tema Terang / Gelap (D)" aria-label="Toggle Dark Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button class="circle-icon-btn mobile-only" id="btn-mobile-menu" title="Menu" aria-label="Buka menu navigasi">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="projects.html">Proyek</a>
+      <a class="nav-link active" href="screening.html">Screening</a>
+      <a class="nav-link" href="import.html">Impor Data</a>
+      <a class="nav-link" href="analytics.html">Analitik</a>
+      <a class="nav-link" href="prisma.html">Diagram PRISMA</a>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <section class="view active" id="view-screening">
+      <!-- Slim Workspace Toolbar -->
+      <div class="workspace-bar">
+        <div class="ws-bar-left">
+          <button class="mini-pill-btn mobile-only" id="btn-toggle-left-drawer">☰ Aturan &amp; Filter</button>
+          <div class="project-switcher">
+            <img src="assets/mascot/mascot-icon.png" alt="" class="ws-mini-icon" />
+            <select id="project-select" title="Pilih Folder Proyek Review"></select>
+            <button class="tiny-icon-btn" id="btn-new-project" title="Buat Folder Proyek Baru">＋</button>
+            <a class="tiny-icon-btn" href="projects.html" title="Kelola Semua Folder Proyek">▤</a>
+          </div>
+        </div>
+
+        <div class="ws-bar-center">
+          <div class="mode-switch" role="tablist" aria-label="Mode tampilan screening">
+            <button class="mode-btn active" data-view-mode="cards" title="Tampilan Daftar Kartu">▦ Daftar Kartu</button>
+            <button class="mode-btn" data-view-mode="focus" title="Mode Baca Fokus Satu per Satu (F)">▤ Mode Fokus</button>
+          </div>
+          <div class="ranking-pill" id="ml-status-pill" title="Status Active Learning">
+            <span class="ml-dot"></span>
+            <span id="ml-status-text">Hybrid: Keyword + TF-IDF</span>
+          </div>
+        </div>
+
+        <div class="ws-bar-right">
+          <button class="mini-pill-btn" id="btn-ws-autotag" title="Terapkan status Auto-Include / Auto-Exclude otomatis">⚡ Auto-Tag</button>
+          <button class="mini-pill-btn" id="btn-run-autoscore" title="Jalankan ulang auto-screening untuk semua artikel">↻ Analisis Ulang</button>
+          <button class="mini-pill-btn" id="btn-toggle-right-panel" title="Tampilkan / sembunyikan panel kanan">◧ Panel Kanan</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Grid -->
+      <div class="workspace-grid" id="workspace-grid">
+        <aside class="ws-sidebar" id="ws-left-sidebar">
+          <div class="drawer-header mobile-only">
+            <strong>Aturan &amp; Filter</strong>
+            <button class="tiny-icon-btn" id="btn-close-left-drawer">✕</button>
+          </div>
+
+          <div class="side-card side-progress-card">
+            <div class="side-progress-head">
+              <div>
+                <div class="side-label">PROGRES REVIEW</div>
+                <div class="side-progress-num"><span id="side-reviewed-count">0</span> / <span id="side-total-count">0</span></div>
+              </div>
+              <img src="assets/mascot/mascot-sit.png" id="side-mood-mascot" alt="Mood Lupi" class="side-mascot-img" />
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="side-progress-bar" style="width: 0%"></div>
+            </div>
+            <div class="side-mini-chips">
+              <span class="mini-stat inc">● <b id="side-inc-count">0</b> In</span>
+              <span class="mini-stat maybe">● <b id="side-maybe-count">0</b> Mb</span>
+              <span class="mini-stat exc">● <b id="side-exc-count">0</b> Ex</span>
+              <span class="mini-stat pend">● <b id="side-pend-count">0</b> Sisa</span>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="side-card-title">Filter Cepat</div>
+            <div class="search-wrap">
+              <input type="search" id="search-input" placeholder="Cari judul, abstrak, penulis, DOI... (/)" />
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Status Keputusan</label>
+              <div class="filter-pills" id="status-filter-pills">
+                <button class="fpill active" data-status="all">Semua</button>
+                <button class="fpill" data-status="pending">Belum</button>
+                <button class="fpill f-inc" data-status="include">Include</button>
+                <button class="fpill f-maybe" data-status="maybe">Maybe</button>
+                <button class="fpill f-exc" data-status="exclude">Exclude</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="score-range-min">
+                Skor Relevansi Min: <strong id="score-min-val">0%</strong>
+              </label>
+              <input type="range" id="score-range-min" min="0" max="100" step="5" value="0" />
+            </div>
+
+            <div class="filter-row-2">
+              <div class="filter-group">
+                <label class="filter-label" for="filter-year-from">Tahun Dari</label>
+                <input type="number" id="filter-year-from" placeholder="2015" min="1900" max="2100" />
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-year-to">Tahun s/d</label>
+                <input type="number" id="filter-year-to" placeholder="2026" min="1900" max="2100" />
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="sort-select">Urutkan Berdasarkan</label>
+              <select id="sort-select">
+                <option value="hybrid_desc">Prioritas AI (Hybrid Tertinggi)</option>
+                <option value="ml_desc">Active Learning (ML Score)</option>
+                <option value="keyword_desc">Skor Kata Kunci Tertinggi</option>
+                <option value="hybrid_asc">Skor Terendah</option>
+                <option value="year_desc">Tahun Terbaru</option>
+                <option value="title_asc">Judul (A–Z)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="engine-mode-select">Mode Penilaian</label>
+              <select id="engine-mode-select">
+                <option value="hybrid">Hybrid (Keyword + ML TF-IDF)</option>
+                <option value="keyword">Keyword &amp; Boolean Saja</option>
+                <option value="ml">Active Learning ML Saja</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="hybrid-slider">
+                Bobot ML vs Keyword: <strong id="hybrid-weight-label">45% ML</strong>
+              </label>
+              <input type="range" id="hybrid-slider" min="0" max="100" step="5" value="45" />
+            </div>
+
+            <button class="subtle-link-btn" id="btn-reset-filters">Reset semua filter</button>
+          </div>
+
+          <div class="side-card">
+            <div class="side-card-head">
+              <div class="side-card-title">Aturan Kata Kunci &amp; Boolean</div>
+              <button class="tiny-text-btn" id="btn-apply-thresholds" title="Terapkan rekomendasi otomatis ke artikel belum direview">Auto-Tag</button>
+            </div>
+
+            <p class="rule-hint">
+              Mendukung koma <code>a, b</code> (OR), <code>AND</code>, <code>OR</code>, <code>NOT</code>, frasa <code>"..."</code>, dan wildcard <code>*</code>.
+            </p>
+
+            <div class="threshold-box">
+              <div class="thresh-row">
+                <span class="badge-dot inc"></span>
+                <span>Auto-Include ≥ <b id="auto-inc-val">68%</b></span>
+                <input type="range" id="auto-inc-slider" min="45" max="95" step="1" value="68" />
+              </div>
+              <div class="thresh-row">
+                <span class="badge-dot exc"></span>
+                <span>Auto-Exclude ≤ <b id="auto-exc-val">28%</b></span>
+                <input type="range" id="auto-exc-slider" min="5" max="50" step="1" value="28" />
+              </div>
+            </div>
+
+            <div class="add-rule-box">
+              <div class="rule-type-tabs">
+                <button class="rtab active inc" data-rtype="include" id="rtab-include">＋ Inklusi</button>
+                <button class="rtab exc" data-rtype="exclude" id="rtab-exclude">− Eksklusi</button>
+              </div>
+              <input type="text" id="new-rule-query" placeholder='mis. indonesia, pembelajaran OR nlp' />
+              <div class="add-rule-meta">
+                <label title="Bobot Prioritas (1–5)">
+                  Bobot:
+                  <select id="new-rule-weight">
+                    <option value="1">1 (Rendah)</option>
+                    <option value="2">2 (Sedang)</option>
+                    <option value="3" selected>3 (Tinggi)</option>
+                    <option value="4">4 (Sangat Tinggi)</option>
+                    <option value="5">5 (Wajib/Kritis)</option>
+                  </select>
+                </label>
+                <label title="Area pencarian">
+                  Area:
+                  <select id="new-rule-scope" title="Area pencarian">
+                    <option value="all">Judul &amp; Abstrak</option>
+                    <option value="title">Judul Saja</option>
+                    <option value="abstract">Abstrak Saja</option>
+                  </select>
+                </label>
+              </div>
+              <input type="text" id="new-rule-reason" class="rule-reason-input" placeholder="Alasan singkat (opsional, mis. Konteks Indonesia)" />
+              <button class="pill-btn pill-dark full-w" id="btn-add-rule">Tambah Aturan &amp; Nilai Ulang</button>
+            </div>
+
+            <div class="rules-list-section">
+              <div class="rules-subhead inc">Kriteria Inklusi (<span id="inc-rule-count">0</span>)</div>
+              <div class="rules-list" id="inc-rules-list"></div>
+
+              <div class="rules-subhead exc">Kriteria Eksklusi (<span id="exc-rule-count">0</span>)</div>
+              <div class="rules-list" id="exc-rules-list"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="ws-center" id="ws-center">
+          <div class="center-meta-bar">
+            <div class="center-count-info">
+              Menampilkan <strong id="shown-count">0</strong> artikel
+              <span class="rerank-banner hidden" id="rerank-banner">✨ Urutan diperbarui oleh Active Learning TF-IDF!</span>
+            </div>
+            <div class="highlight-legend">
+              <span class="hl-chip inc">Inklusi</span>
+              <span class="hl-chip exc">Eksklusi</span>
+              <label class="toggle-inline">
+                <input type="checkbox" id="toggle-highlight" checked />
+                Auto-Highlight
+              </label>
+            </div>
+          </div>
+
+          <div class="article-list" id="article-list"></div>
+          <div class="focus-stage hidden" id="focus-stage"></div>
+
+          <div class="empty-state hidden" id="screening-empty">
+            <img src="assets/mascot/mascot-sleep.png" alt="Tidak ada artikel cocok" />
+            <h3>Tidak ada artikel yang sesuai filter</h3>
+            <p>Coba longgarkan batas skor, ubah kata kunci pencarian, atau impor file bibliografi baru.</p>
+            <button class="pill-btn pill-indigo" id="btn-empty-reset">Reset Filter</button>
+          </div>
+        </div>
+
+        <aside class="ws-right-panel" id="ws-right-panel">
+          <div class="right-panel-head">
+            <div class="rp-title-wrap">
+              <strong>Inspektor Artikel</strong>
+              <span class="rp-sub" id="rp-article-index">#1</span>
+            </div>
+            <button class="tiny-icon-btn" id="btn-collapse-right" title="Tutup panel kanan">✕</button>
+          </div>
+          <div id="inspector-content"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="modal-shortcuts">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⌨ Pintasan Keyboard Screening</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-shortcuts">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="sc-item"><kbd>I</kbd><span>Tandai <strong>Include</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>E</kbd><span>Tandai <strong>Exclude</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>M</kbd><span>Tandai <strong>Maybe</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>U</kbd><span>Reset status ke <strong>Belum Direview</strong></span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>J</kbd><span>Artikel berikutnya</span></div>
+        <div class="sc-item"><kbd>←</kbd> / <kbd>K</kbd><span>Artikel sebelumnya</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Toggle <strong>Mode Fokus</strong></span></div>
+        <div class="sc-item"><kbd>/</kbd><span>Fokus ke kolom pencarian</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Toggle <strong>Auto-Highlight</strong></span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Toggle <strong>Dark Mode</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Project Folder Modal -->
+  <div class="modal-backdrop hidden" id="modal-new-project">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-project-title">Buat Folder Proyek Baru</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-new-project">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="filter-label" for="np-name">Nama Folder Proyek</label>
+        <input type="text" id="np-name" placeholder="mis. Systematic Review AI di Radiologi 2026" />
+        <label class="filter-label" for="np-desc" style="margin-top:12px;">Deskripsi Singkat / Pertanyaan Penelitian (PICO)</label>
+        <textarea id="np-desc" rows="3" placeholder="Tujuan review atau kriteria utama folder ini..."></textarea>
+        <label class="filter-label" for="np-kw-category" style="margin-top:12px;">Kategori Kata Kunci (Dasar Analisis Otomatis)</label>
+        <select id="np-kw-category" class="kw-cat-select"></select>
+        <div class="kw-cat-hint" id="np-kw-cat-hint" style="margin-top:4px"></div>
+        <label class="filter-label" style="margin-top:12px;">Warna Label Folder</label>
+        <div class="color-dot-picker" id="modal-color-picker">
+          <button type="button" class="cdot orange active" data-color="orange" aria-label="Oranye"></button>
+          <button type="button" class="cdot indigo" data-color="indigo" aria-label="Indigo"></button>
+          <button type="button" class="cdot green" data-color="green" aria-label="Hijau"></button>
+          <button type="button" class="cdot amber" data-color="amber" aria-label="Kuning"></button>
+          <button type="button" class="cdot rose" data-color="rose" aria-label="Merah muda"></button>
+        </div>
+        <div class="modal-actions">
+          <button class="pill-btn pill-outline" data-close-modal="modal-new-project">Batal</button>
+          <button class="pill-btn pill-indigo" id="btn-create-project">Simpan Folder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js?v=3"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

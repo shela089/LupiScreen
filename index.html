@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LupiScreen — Smart Title & Abstract Screening</title>
+  <link rel="icon" type="image/png" href="assets/mascot/mascot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <!-- TOP NAVBAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="index.html" title="Beranda LupiScreen">
+        <span class="brand-avatar">
+          <img src="assets/mascot/mascot-icon.png" alt="Lupi Mascot" />
+        </span>
+        <span class="brand-text">Lupi<strong>Screen</strong></span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="index.html">Beranda</a>
+        <a class="nav-link" href="projects.html">
+          Proyek
+          <span class="nav-badge nav-badge-slate" id="nav-projects-badge">1</span>
+        </a>
+        <a class="nav-link" href="screening.html">
+          Screening
+          <span class="nav-badge" id="nav-remaining-badge">0</span>
+        </a>
+        <a class="nav-link" href="import.html">Impor</a>
+        <a class="nav-link" href="analytics.html">Analitik</a>
+        <a class="nav-link" href="prisma.html">PRISMA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="btn-shortcuts" title="Pintasan Keyboard (?)">
+          <span class="btn-icon-svg" aria-hidden="true">⌨</span>
+          <span class="hide-sm">Shortcut</span>
+        </button>
+
+        <div class="dropdown" id="export-dropdown">
+          <button class="pill-btn pill-indigo" id="btn-export-toggle" title="Ekspor hasil screening">
+            <span>Ekspor</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="export-menu">
+            <div class="dropdown-label">Unduh Hasil Screening</div>
+            <button class="dropdown-item" data-export="csv">
+              <strong>.CSV</strong>
+              <span>Spreadsheet UTF-8 (Excel/R/Python)</span>
+            </button>
+            <button class="dropdown-item" data-export="xlsx">
+              <strong>.XLSX</strong>
+              <span>Microsoft Excel Native</span>
+            </button>
+            <button class="dropdown-item" data-export="ris">
+              <strong>.RIS</strong>
+              <span>Zotero / Mendeley / EndNote</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="circle-icon-btn" id="btn-theme-toggle" title="Ganti Tema Terang / Gelap (D)" aria-label="Toggle Dark Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+
+        <button class="circle-icon-btn mobile-only" id="btn-mobile-menu" title="Menu" aria-label="Buka menu navigasi">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a class="nav-link active" href="index.html">Beranda</a>
+      <a class="nav-link" href="projects.html">Proyek</a>
+      <a class="nav-link" href="screening.html">Screening</a>
+      <a class="nav-link" href="import.html">Impor Data</a>
+      <a class="nav-link" href="analytics.html">Analitik</a>
+      <a class="nav-link" href="prisma.html">Diagram PRISMA</a>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <section class="view active" id="view-home">
+      <!-- HERO BAND -->
+      <div class="hero-band">
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <span class="dot-live"></span>
+            SMART SYSTEMATIC LITERATURE REVIEW • TF-IDF ACTIVE LEARNING
+          </div>
+          <h1 class="hero-title">LUPISCREEN</h1>
+          <p class="hero-subtitle">
+            Asisten Cerdas <em>Title-and-Abstract Screening</em> yang mempelajari pilihanmu,<br class="hide-sm" />
+            menyorot kata kunci otomatis, dan mengurutkan artikel paling relevan ke atas.
+          </p>
+          <div class="hero-ctas">
+            <a class="cta-btn cta-primary" href="screening.html">
+              Mulai Screening
+              <span class="arrow-circle">→</span>
+            </a>
+            <a class="cta-btn cta-outline" href="import.html">
+              Unggah File (.RIS / .CSV / .BIB / .XML)
+            </a>
+          </div>
+        </div>
+
+        <!-- Peeking Mascots on Crisp Horizontal Baseline -->
+        <div class="hero-mascot-stage" aria-hidden="true">
+          <div class="hero-mascots-row">
+            <img class="peek-mascot peek-1" src="assets/mascot/mascot-peek-read.png" alt="" />
+            <img class="peek-mascot peek-2" src="assets/mascot/mascot-peek-wave.png" alt="" />
+            <img class="peek-mascot peek-3" src="assets/mascot/mascot-peek-thumbsup.png" alt="" />
+            <img class="peek-mascot peek-4" src="assets/mascot/mascot-peek-starry.png" alt="" />
+          </div>
+          <div class="hero-baseline">
+            <button class="baseline-arrow-btn" id="btn-scroll-showcase" title="Lihat Fitur Utama" aria-label="Scroll ke showcase fitur">
+              ↓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITORIAL SHOWCASE BAND -->
+      <div class="showcase-band" id="showcase-band">
+        <div class="showcase-grid">
+          <div class="showcase-left">
+            <div class="showcase-kicker">LUPISCREEN STUDIO</div>
+            <p class="showcase-intro">
+              Screening ratusan hingga ribuan abstrak lebih cepat, akurat, dan bebas lelah mata.
+            </p>
+            <div class="carousel-controls">
+              <button class="mini-circle-btn" id="carousel-prev" title="Sebelumnya" aria-label="Slide sebelumnya">◀</button>
+              <button class="mini-circle-btn" id="carousel-pause" title="Jeda/Putar Otomatis" aria-label="Pause slide">‖</button>
+              <button class="mini-circle-btn" id="carousel-next" title="Berikutnya" aria-label="Slide berikutnya">▶</button>
+            </div>
+
+            <div class="showcase-counter-wrap">
+              <div class="showcase-counter"><span id="slide-idx">01</span><small>/04</small></div>
+              <h2 class="showcase-slide-title" id="slide-title">SMART KEYWORD SCORING</h2>
+              <p class="showcase-slide-desc" id="slide-desc">
+                Masukkan aturan inklusi &amp; eksklusi dengan operator boolean (AND, OR, NOT), frasa, dan bobot prioritas. Semua abstrak langsung dinilai 0–100%.
+              </p>
+            </div>
+          </div>
+
+          <div class="showcase-right">
+            <div class="showcase-frame" id="showcase-frame"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS STRIP -->
+      <div class="home-stats-band">
+        <div class="home-stats-inner" id="home-stats-strip"></div>
+      </div>
+
+      <!-- STORY / WORKFLOW BAND -->
+      <div class="story-band">
+        <div class="story-grid">
+          <div class="story-mascot story-left">
+            <img src="assets/mascot/mascot-read.png" alt="Lupi membaca jurnal" />
+            <img class="story-buddy-small" src="assets/mascot/mascot-think.png" alt="Lupi berpikir" />
+          </div>
+
+          <div class="story-center">
+            <h2 class="story-title">
+              Satu alat untuk review literatur<br />yang rapi, cepat, dan terpercaya.
+            </h2>
+            <p class="story-desc">
+              LupiScreen menggabungkan <strong>folder proyek per file</strong>,
+              <strong>kategori kata kunci otomatis</strong>,
+              <strong>deteksi duplikat</strong> (DOI &amp; fuzzy matching),
+              <strong>boolean keyword scoring</strong> dengan <em>auto-highlight</em> hijau &amp; merah,
+              serta <strong>Active Learning TF-IDF</strong> di sisi browser. Semua berjalan secara lokal!
+            </p>
+            <div class="story-pills">
+              <span class="feature-chip chip-green">✓ Auto-Highlight Hijau/Merah</span>
+              <span class="feature-chip chip-indigo">⚡ TF-IDF Active Learning</span>
+              <span class="feature-chip chip-amber">◔ Diagram PRISMA Otomatis</span>
+              <span class="feature-chip chip-orange">📁 Folder Proyek per File</span>
+            </div>
+            <div class="story-cta-row">
+              <a class="cta-btn cta-primary" href="screening.html">
+                Coba Dataset Sampel (20 Artikel)
+                <span class="arrow-circle">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="story-mascot story-right">
+            <img class="story-buddy-small" src="assets/mascot/mascot-flower.png" alt="Lupi membawa bunga" />
+            <img src="assets/mascot/mascot-thumbsup.png" alt="Lupi jempol" />
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <img src="assets/mascot/mascot-icon.png" alt="" />
+            <span>LUPISCREEN</span>
+          </div>
+          <div class="footer-meta">
+            Smart Title-and-Abstract Screening Studio • Terinspirasi dari Abstrackr dengan mesin NLP &amp; Active Learning TF-IDF lokal.<br />
+            Data tersimpan otomatis di browser (<code>localStorage</code>) — tidak dikirim ke server eksternal.
+          </div>
+          <div class="footer-actions">
+            <button class="text-link-btn" id="btn-reset-demo-footer">Reset Data Sampel</button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="modal-shortcuts">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⌨ Pintasan Keyboard Screening</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-shortcuts">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="sc-item"><kbd>I</kbd><span>Tandai <strong>Include</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>E</kbd><span>Tandai <strong>Exclude</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>M</kbd><span>Tandai <strong>Maybe</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>U</kbd><span>Reset status ke <strong>Belum Direview</strong></span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>J</kbd><span>Artikel berikutnya</span></div>
+        <div class="sc-item"><kbd>←</kbd> / <kbd>K</kbd><span>Artikel sebelumnya</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Toggle <strong>Mode Fokus</strong></span></div>
+        <div class="sc-item"><kbd>/</kbd><span>Fokus ke kolom pencarian</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Toggle <strong>Auto-Highlight</strong></span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Toggle <strong>Dark Mode</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

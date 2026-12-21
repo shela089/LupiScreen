@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagram PRISMA — LupiScreen</title>
+  <link rel="icon" type="image/png" href="assets/mascot/mascot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="prisma">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="index.html" title="Beranda LupiScreen">
+        <span class="brand-avatar"><img src="assets/mascot/mascot-icon.png" alt="Lupi Mascot" /></span>
+        <span class="brand-text">Lupi<strong>Screen</strong></span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="projects.html">
+          Proyek
+          <span class="nav-badge nav-badge-slate" id="nav-projects-badge">1</span>
+        </a>
+        <a class="nav-link" href="screening.html">
+          Screening
+          <span class="nav-badge" id="nav-remaining-badge">0</span>
+        </a>
+        <a class="nav-link" href="import.html">Impor</a>
+        <a class="nav-link" href="analytics.html">Analitik</a>
+        <a class="nav-link active" href="prisma.html">PRISMA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="btn-shortcuts" title="Pintasan Keyboard (?)">
+          <span class="btn-icon-svg" aria-hidden="true">⌨</span>
+          <span class="hide-sm">Shortcut</span>
+        </button>
+
+        <div class="dropdown" id="export-dropdown">
+          <button class="pill-btn pill-indigo" id="btn-export-toggle" title="Ekspor hasil screening">
+            <span>Ekspor</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="export-menu">
+            <div class="dropdown-label">Unduh Hasil Screening</div>
+            <button class="dropdown-item" data-export="csv"><strong>.CSV</strong><span>Spreadsheet UTF-8 (Excel/R/Python)</span></button>
+            <button class="dropdown-item" data-export="xlsx"><strong>.XLSX</strong><span>Microsoft Excel Native</span></button>
+            <button class="dropdown-item" data-export="ris"><strong>.RIS</strong><span>Zotero / Mendeley / EndNote</span></button>
+          </div>
+        </div>
+
+        <button class="circle-icon-btn" id="btn-theme-toggle" title="Ganti Tema Terang / Gelap (D)" aria-label="Toggle Dark Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button class="circle-icon-btn mobile-only" id="btn-mobile-menu" title="Menu" aria-label="Buka menu navigasi">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="projects.html">Proyek</a>
+      <a class="nav-link" href="screening.html">Screening</a>
+      <a class="nav-link" href="import.html">Impor Data</a>
+      <a class="nav-link" href="analytics.html">Analitik</a>
+      <a class="nav-link active" href="prisma.html">Diagram PRISMA</a>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <section class="view active" id="view-prisma">
+      <div class="page-container">
+        <div class="page-hero-strip">
+          <div>
+            <div class="page-kicker">PELAPORAN SISTEMATIS</div>
+            <h1 class="page-title">Diagram Alur PRISMA</h1>
+            <p class="page-desc">
+              Ringkasan transparan mulai dari identifikasi awal, penghapusan duplikat, penyaringan judul &amp; abstrak, hingga alasan eksklusi.
+            </p>
+          </div>
+          <img src="assets/mascot/mascot-flower.png" alt="Lupi membawa bunga PRISMA" class="page-hero-mascot" />
+        </div>
+
+        <div class="card-block prisma-card">
+          <div class="prisma-toolbar">
+            <div class="prisma-note">Dihitung otomatis dari proyek aktif &amp; aturan eksklusi Anda</div>
+            <div class="prisma-btns">
+              <button class="pill-btn pill-outline" id="btn-export-prisma-svg">↓ Unduh Diagram SVG</button>
+              <button class="pill-btn pill-indigo" data-export="xlsx">↓ Ekspor Laporan .XLSX</button>
+            </div>
+          </div>
+          <div id="prisma-diagram-wrap" class="prisma-diagram-wrap"></div>
+        </div>
+
+        <div class="prisma-reasons-grid" id="prisma-reasons-summary"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal-shortcuts">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⌨ Pintasan Keyboard Screening</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-shortcuts">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="sc-item"><kbd>I</kbd><span>Tandai <strong>Include</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>E</kbd><span>Tandai <strong>Exclude</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>M</kbd><span>Tandai <strong>Maybe</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>U</kbd><span>Reset status ke <strong>Belum Direview</strong></span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>J</kbd><span>Artikel berikutnya</span></div>
+        <div class="sc-item"><kbd>←</kbd> / <kbd>K</kbd><span>Artikel sebelumnya</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Toggle <strong>Mode Fokus</strong></span></div>
+        <div class="sc-item"><kbd>/</kbd><span>Fokus ke kolom pencarian</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Toggle <strong>Auto-Highlight</strong></span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Toggle <strong>Dark Mode</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

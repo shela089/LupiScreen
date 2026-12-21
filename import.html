@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impor Data — LupiScreen</title>
+  <link rel="icon" type="image/png" href="assets/mascot/mascot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="import">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="index.html" title="Beranda LupiScreen">
+        <span class="brand-avatar"><img src="assets/mascot/mascot-icon.png" alt="Lupi Mascot" /></span>
+        <span class="brand-text">Lupi<strong>Screen</strong></span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="projects.html">
+          Proyek
+          <span class="nav-badge nav-badge-slate" id="nav-projects-badge">1</span>
+        </a>
+        <a class="nav-link" href="screening.html">
+          Screening
+          <span class="nav-badge" id="nav-remaining-badge">0</span>
+        </a>
+        <a class="nav-link active" href="import.html">Impor</a>
+        <a class="nav-link" href="analytics.html">Analitik</a>
+        <a class="nav-link" href="prisma.html">PRISMA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="btn-shortcuts" title="Pintasan Keyboard (?)">
+          <span class="btn-icon-svg" aria-hidden="true">⌨</span>
+          <span class="hide-sm">Shortcut</span>
+        </button>
+
+        <div class="dropdown" id="export-dropdown">
+          <button class="pill-btn pill-indigo" id="btn-export-toggle" title="Ekspor hasil screening">
+            <span>Ekspor</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="export-menu">
+            <div class="dropdown-label">Unduh Hasil Screening</div>
+            <button class="dropdown-item" data-export="csv"><strong>.CSV</strong><span>Spreadsheet UTF-8 (Excel/R/Python)</span></button>
+            <button class="dropdown-item" data-export="xlsx"><strong>.XLSX</strong><span>Microsoft Excel Native</span></button>
+            <button class="dropdown-item" data-export="ris"><strong>.RIS</strong><span>Zotero / Mendeley / EndNote</span></button>
+          </div>
+        </div>
+
+        <button class="circle-icon-btn" id="btn-theme-toggle" title="Ganti Tema Terang / Gelap (D)" aria-label="Toggle Dark Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button class="circle-icon-btn mobile-only" id="btn-mobile-menu" title="Menu" aria-label="Buka menu navigasi">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="projects.html">Proyek</a>
+      <a class="nav-link" href="screening.html">Screening</a>
+      <a class="nav-link active" href="import.html">Impor Data</a>
+      <a class="nav-link" href="analytics.html">Analitik</a>
+      <a class="nav-link" href="prisma.html">Diagram PRISMA</a>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <section class="view active" id="view-import">
+      <div class="page-container">
+        <div class="page-hero-strip">
+          <div>
+            <div class="page-kicker">UNGGAH &amp; DEDUPLIKASI OTOMATIS</div>
+            <h1 class="page-title">Impor Data Bibliografi</h1>
+            <p class="page-desc">
+              Mendukung file standar dari PubMed, Scopus, Web of Science, Google Scholar, Zotero, dan Mendeley.
+              Duplikat otomatis dideteksi lewat <strong>DOI</strong> &amp; <strong>fuzzy title matching</strong>.
+            </p>
+          </div>
+          <img src="assets/mascot/mascot-run.png" alt="Lupi berlari membawa data" class="page-hero-mascot" />
+        </div>
+
+        <div class="import-grid">
+          <div class="card-block dropzone-card">
+            <div class="dropzone" id="file-dropzone">
+              <img src="assets/mascot/mascot-sit.png" alt="" class="drop-mascot" />
+              <h3>Tarik &amp; Lepas Satu atau Banyak File di Sini</h3>
+              <p>Bisa unggah beberapa file sekaligus — setiap file bisa otomatis dibuatkan <strong>folder proyek terpisah</strong>!</p>
+              <div class="format-badges">
+                <span class="fmt-badge">.RIS</span>
+                <span class="fmt-badge">.CSV</span>
+                <span class="fmt-badge">.BIB (BibTeX)</span>
+                <span class="fmt-badge">.XML (PubMed/Scopus/WoS)</span>
+              </div>
+              <input type="file" id="file-input" accept=".ris,.csv,.tsv,.bib,.bibtex,.xml,.txt,.nbib,.ciw,.enw" multiple hidden />
+              <button class="cta-btn cta-primary" id="btn-browse-file">Pilih File Bibliografi</button>
+            </div>
+
+            <div class="import-options">
+              <div class="import-dest-box">
+                <div class="filter-label" style="margin-bottom:8px">Tujuan Penyimpanan File (Folder Proyek)</div>
+                <label class="dest-radio">
+                  <input type="radio" name="import-mode" value="folder_per_file" checked />
+                  <div>
+                    <strong>📁 Buat folder proyek otomatis untuk tiap file</strong>
+                    <span>Setiap file yang diunggah menjadi 1 folder proyek baru sendiri (sesuai nama file).</span>
+                  </div>
+                </label>
+                <label class="dest-radio">
+                  <input type="radio" name="import-mode" value="new" />
+                  <div>
+                    <strong>＋ Buat 1 folder proyek baru (nama kustom)</strong>
+                    <span>Semua file yang dipilih digabung ke 1 folder proyek baru bernama pilihanmu.</span>
+                  </div>
+                </label>
+                <div class="custom-folder-fields hidden" id="custom-folder-fields">
+                  <input type="text" id="import-custom-folder-name" placeholder="mis. Review AI Kesehatan 2026" />
+                  <div class="color-dot-picker" id="import-color-picker" title="Pilih warna label folder">
+                    <button type="button" class="cdot orange active" data-color="orange" aria-label="Oranye"></button>
+                    <button type="button" class="cdot indigo" data-color="indigo" aria-label="Indigo"></button>
+                    <button type="button" class="cdot green" data-color="green" aria-label="Hijau"></button>
+                    <button type="button" class="cdot amber" data-color="amber" aria-label="Kuning"></button>
+                    <button type="button" class="cdot rose" data-color="rose" aria-label="Merah muda"></button>
+                  </div>
+                </div>
+                <label class="dest-radio">
+                  <input type="radio" name="import-mode" value="append" />
+                  <div>
+                    <strong>↳ Gabungkan ke folder proyek aktif</strong>
+                    <span>Tambahkan ke: <b id="import-active-folder-label">Proyek Aktif</b></span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="import-dest-box">
+                <div class="filter-label" style="margin-bottom:4px">Kategori Kata Kunci (Dasar Analisis Otomatis)</div>
+                <select id="import-kw-category" class="kw-cat-select" title="Pilih kategori kata kunci untuk folder baru"></select>
+                <div class="kw-cat-hint" id="import-kw-cat-hint"></div>
+              </div>
+
+              <label class="opt-row">
+                <input type="checkbox" id="opt-dedup-enable" checked />
+                <span>Otomatis hapus duplikat berdasarkan DOI &amp; kemiripan judul</span>
+              </label>
+              <label class="opt-row">
+                <span>Ambang kemiripan judul (<em>Fuzzy Match</em>): <strong id="dedup-thresh-val">85%</strong></span>
+                <input type="range" id="dedup-thresh-slider" min="65" max="98" step="1" value="85" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card-block import-side-card">
+            <div class="card-title">Uji Cepat &amp; Deduplikasi</div>
+            <p class="muted-text">
+              Belum punya file siap pakai? Uji fitur parser &amp; deduplikasi sekarang dengan contoh data bawaan, atau muat ulang 20 abstrak sampel (termasuk 2 artikel duplikat untuk dicoba!).
+            </p>
+            <div class="sample-btn-stack">
+              <button class="pill-btn pill-dark full-w" id="btn-run-dedup-now">
+                ⌕ Cek &amp; Bersihkan Duplikat Proyek Aktif
+              </button>
+              <button class="pill-btn pill-outline full-w" id="btn-download-sample-ris">
+                ↓ Unduh Contoh File .RIS
+              </button>
+              <button class="pill-btn pill-outline full-w" id="btn-download-sample-csv">
+                ↓ Unduh Contoh File .CSV
+              </button>
+              <button class="pill-btn pill-outline full-w" id="btn-load-demo-project">
+                ↻ Muat Ulang Dataset Sampel (20 Artikel)
+              </button>
+            </div>
+
+            <div class="import-report hidden" id="import-report"></div>
+            <div class="import-folder-preview" id="import-folder-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="modal-shortcuts">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⌨ Pintasan Keyboard Screening</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-shortcuts">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="sc-item"><kbd>I</kbd><span>Tandai <strong>Include</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>E</kbd><span>Tandai <strong>Exclude</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>M</kbd><span>Tandai <strong>Maybe</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>U</kbd><span>Reset status ke <strong>Belum Direview</strong></span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>J</kbd><span>Artikel berikutnya</span></div>
+        <div class="sc-item"><kbd>←</kbd> / <kbd>K</kbd><span>Artikel sebelumnya</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Toggle <strong>Mode Fokus</strong></span></div>
+        <div class="sc-item"><kbd>/</kbd><span>Fokus ke kolom pencarian</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Toggle <strong>Auto-Highlight</strong></span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Toggle <strong>Dark Mode</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

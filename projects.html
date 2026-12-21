@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folder Proyek — LupiScreen</title>
+  <link rel="icon" type="image/png" href="assets/mascot/mascot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="projects">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-btn" href="index.html" title="Beranda LupiScreen">
+        <span class="brand-avatar"><img src="assets/mascot/mascot-icon.png" alt="Lupi Mascot" /></span>
+        <span class="brand-text">Lupi<strong>Screen</strong></span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link active" href="projects.html">
+          Proyek
+          <span class="nav-badge nav-badge-slate" id="nav-projects-badge">1</span>
+        </a>
+        <a class="nav-link" href="screening.html">
+          Screening
+          <span class="nav-badge" id="nav-remaining-badge">0</span>
+        </a>
+        <a class="nav-link" href="import.html">Impor</a>
+        <a class="nav-link" href="analytics.html">Analitik</a>
+        <a class="nav-link" href="prisma.html">PRISMA</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="btn-shortcuts" title="Pintasan Keyboard (?)">
+          <span class="btn-icon-svg" aria-hidden="true">⌨</span>
+          <span class="hide-sm">Shortcut</span>
+        </button>
+
+        <div class="dropdown" id="export-dropdown">
+          <button class="pill-btn pill-indigo" id="btn-export-toggle" title="Ekspor hasil screening">
+            <span>Ekspor</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="export-menu">
+            <div class="dropdown-label">Unduh Hasil Screening</div>
+            <button class="dropdown-item" data-export="csv"><strong>.CSV</strong><span>Spreadsheet UTF-8 (Excel/R/Python)</span></button>
+            <button class="dropdown-item" data-export="xlsx"><strong>.XLSX</strong><span>Microsoft Excel Native</span></button>
+            <button class="dropdown-item" data-export="ris"><strong>.RIS</strong><span>Zotero / Mendeley / EndNote</span></button>
+          </div>
+        </div>
+
+        <button class="circle-icon-btn" id="btn-theme-toggle" title="Ganti Tema Terang / Gelap (D)" aria-label="Toggle Dark Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button class="circle-icon-btn mobile-only" id="btn-mobile-menu" title="Menu" aria-label="Buka menu navigasi">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link active" href="projects.html">Proyek</a>
+      <a class="nav-link" href="screening.html">Screening</a>
+      <a class="nav-link" href="import.html">Impor Data</a>
+      <a class="nav-link" href="analytics.html">Analitik</a>
+      <a class="nav-link" href="prisma.html">Diagram PRISMA</a>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <section class="view active" id="view-projects">
+      <div class="page-container">
+        <div class="page-hero-strip">
+          <div>
+            <div class="page-kicker">ORGANISASI FOLDER &amp; KATEGORI KATA KUNCI</div>
+            <h1 class="page-title">Folder Proyek Saya</h1>
+            <p class="page-desc">
+              Setiap file yang kamu unggah dapat otomatis dibuatkan <strong>folder proyek sendiri</strong> lengkap dengan <strong>kategori kata kunci dasar</strong>, aturan inklusi/eksklusi otomatis, progres screening, analitik, dan PRISMA yang terpisah.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+              <button class="cta-btn cta-primary" id="btn-projects-new-folder">
+                ＋ Buat Folder Proyek Baru
+              </button>
+              <a class="cta-btn cta-outline" href="import.html">
+                ↑ Unggah File &amp; Auto-Buat Folder
+              </a>
+            </div>
+          </div>
+          <img src="assets/mascot/mascot-sit.png" alt="Lupi menjaga folder proyek" class="page-hero-mascot" />
+        </div>
+
+        <div class="folders-toolbar">
+          <div class="folders-search-wrap">
+            <input type="search" id="folder-search-input" placeholder="Cari folder proyek, kategori kata kunci, atau file sumber..." />
+          </div>
+          <div class="folders-count-label" id="folders-count-label">1 folder proyek</div>
+        </div>
+
+        <div class="folders-grid" id="folders-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="modal-shortcuts">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⌨ Pintasan Keyboard Screening</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-shortcuts">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="sc-item"><kbd>I</kbd><span>Tandai <strong>Include</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>E</kbd><span>Tandai <strong>Exclude</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>M</kbd><span>Tandai <strong>Maybe</strong> &amp; lanjut berikutnya</span></div>
+        <div class="sc-item"><kbd>U</kbd><span>Reset status ke <strong>Belum Direview</strong></span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>J</kbd><span>Artikel berikutnya</span></div>
+        <div class="sc-item"><kbd>←</kbd> / <kbd>K</kbd><span>Artikel sebelumnya</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Toggle <strong>Mode Fokus</strong></span></div>
+        <div class="sc-item"><kbd>/</kbd><span>Fokus ke kolom pencarian</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Toggle <strong>Auto-Highlight</strong></span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Toggle <strong>Dark Mode</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New / Rename Project Folder Modal -->
+  <div class="modal-backdrop hidden" id="modal-new-project">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-project-title">Buat Folder Proyek Baru</h3>
+        <button class="tiny-icon-btn" data-close-modal="modal-new-project">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="filter-label" for="np-name">Nama Folder Proyek</label>
+        <input type="text" id="np-name" placeholder="mis. Systematic Review AI di Radiologi 2026" />
+        <label class="filter-label" for="np-desc" style="margin-top:12px;">Deskripsi Singkat / Pertanyaan Penelitian (PICO)</label>
+        <textarea id="np-desc" rows="3" placeholder="Tujuan review atau kriteria utama folder ini..."></textarea>
+        <label class="filter-label" for="np-kw-category" style="margin-top:12px;">Kategori Kata Kunci (Dasar Analisis Otomatis)</label>
+        <select id="np-kw-category" class="kw-cat-select"></select>
+        <div class="kw-cat-hint" id="np-kw-cat-hint" style="margin-top:4px"></div>
+        <label class="filter-label" style="margin-top:12px;">Warna Label Folder</label>
+        <div class="color-dot-picker" id="modal-color-picker">
+          <button type="button" class="cdot orange active" data-color="orange" aria-label="Oranye"></button>
+          <button type="button" class="cdot indigo" data-color="indigo" aria-label="Indigo"></button>
+          <button type="button" class="cdot green" data-color="green" aria-label="Hijau"></button>
+          <button type="button" class="cdot amber" data-color="amber" aria-label="Kuning"></button>
+          <button type="button" class="cdot rose" data-color="rose" aria-label="Merah muda"></button>
+        </div>
+        <div class="modal-actions">
+          <button class="pill-btn pill-outline" data-close-modal="modal-new-project">Batal</button>
+          <button class="pill-btn pill-indigo" id="btn-create-project">Simpan Folder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-Project Keyword Category & Rules Modal -->
+  <div class="modal-backdrop hidden" id="modal-project-keywords">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="mpk-title">Kategori &amp; Aturan Kata Kunci</h3>
+          <div class="mpk-sub" id="mpk-subtitle">Dasar analisis otomatis untuk folder proyek</div>
+        </div>
+        <button class="tiny-icon-btn" data-close-modal="modal-project-keywords">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mpk-preset-bar">
+          <div style="flex:1;min-width:220px">
+            <label class="filter-label" for="mpk-category-select">Kategori Kata Kunci Dasar</label>
+            <select id="mpk-category-select" class="kw-cat-select"></select>
+          </div>
+          <button class="pill-btn pill-dark" id="mpk-apply-preset" style="align-self:flex-end;padding:8px 14px;font-size:0.82rem">
+            Terapkan Template Kategori
+          </button>
+        </div>
+        <div class="kw-cat-hint" id="mpk-cat-hint" style="margin-bottom:12px"></div>
+
+        <div class="mpk-add-form">
+          <div class="rule-type-tabs" style="max-width:240px">
+            <button type="button" class="rtab active inc" id="mpk-tab-inc">＋ Inklusi</button>
+            <button type="button" class="rtab exc" id="mpk-tab-exc">− Eksklusi</button>
+          </div>
+          <div class="mpk-add-row">
+            <input type="text" id="mpk-new-query" placeholder='Kata kunci / boolean, mis. indonesia, pembelajaran OR "e-learning"' />
+            <select id="mpk-new-weight" title="Bobot Prioritas">
+              <option value="1">Bobot 1</option>
+              <option value="2">Bobot 2</option>
+              <option value="3" selected>Bobot 3</option>
+              <option value="4">Bobot 4</option>
+              <option value="5">Bobot 5</option>
+            </select>
+            <select id="mpk-new-scope" title="Area pencarian">
+              <option value="all">Judul &amp; Abstrak</option>
+              <option value="title">Judul Saja</option>
+              <option value="abstract">Abstrak Saja</option>
+            </select>
+            <button type="button" class="pill-btn pill-indigo" id="mpk-btn-add" style="padding:7px 14px;font-size:0.82rem">＋ Tambah</button>
+          </div>
+          <input type="text" id="mpk-new-reason" placeholder="Alasan singkat (opsional, mis. Fokus konteks Indonesia)" />
+        </div>
+
+        <div class="mpk-rules-cols">
+          <div>
+            <div class="rules-subhead inc">Kriteria Inklusi (<span id="mpk-inc-count">0</span>)</div>
+            <div class="rules-list mpk-rules-scroll" id="mpk-inc-list"></div>
+          </div>
+          <div>
+            <div class="rules-subhead exc">Kriteria Eksklusi (<span id="mpk-exc-count">0</span>)</div>
+            <div class="rules-list mpk-rules-scroll" id="mpk-exc-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="pill-btn pill-outline" data-close-modal="modal-project-keywords">Tutup</button>
+          <button class="pill-btn pill-indigo" id="mpk-btn-screen">Simpan &amp; Mulai Screening →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
